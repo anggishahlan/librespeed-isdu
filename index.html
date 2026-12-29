@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#17171b" />
+  <meta name="description" content="Pengujian kualitas jaringan Access Point dan LAN ke server lokal ISDU." />
+  <title>Home | Speedtest - Local Server ISDU</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <script>
+    const designs = new URLSearchParams(window.location.search);
+    const design = designs.get('design');
+    if (design === 'new' || design === 'classic' || design === 'old') {
+      const page = design === 'new' ? 'index-modern.html' : 'index-classic.html';
+      if (design === 'new' && !designs.has('v')) designs.set('v', 'isdu-local-2');
+      window.location.replace(page + '?' + designs.toString() + window.location.hash);
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #17171b;
+      color: #fff6f7;
+      --muted: #d0c5c8;
+      --border: #55424a;
+      --accent: #ff8998;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 18% 0%, #45222b, #17171b 56%);
+    }
+    .shell { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-image {
+      display: block;
+      width: 3.25rem;
+      height: 3.25rem;
+      padding: .3rem;
+      border-radius: .7rem;
+      background: #fff;
+      object-fit: contain;
+    }
+    .brand-name { font-weight: 650; }
+    main { padding-block: clamp(2.5rem, 7vw, 5.5rem) 2.75rem; }
+    h1 {
+      margin: 0 0 .75rem;
+      font-size: clamp(2.9rem, 6vw, 5rem);
+      line-height: 1.06;
+      letter-spacing: -.055em;
+    }
+    .intro {
+      max-width: 43rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      line-height: 1.65;
+    }
+    .test-menu {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .9rem;
+      margin-top: 2.35rem;
+    }
+    .test-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: .4rem 1rem;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: .9rem;
+      background: #221d23;
+      color: inherit;
+      text-decoration: none;
+    }
+    .test-link:hover { border-color: var(--accent); background: #36252e; }
+    .test-link.primary { background: #49232e; border-color: #a85267; }
+    .test-link.primary:hover { background: #592b39; border-color: var(--accent); }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .test-name { font-size: 1.15rem; font-weight: 700; }
+    .test-arrow { color: var(--accent); font-size: 1.25rem; line-height: 1.3; }
+    .test-description { grid-column: 1 / -1; color: var(--muted); line-height: 1.45; }
+    .contact {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .65rem 1rem;
+      padding-block: 1.4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .contact-label { color: var(--muted); }
+    .contact-link {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      gap: .65rem;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .25em;
+      font-weight: 650;
+    }
+    .whatsapp {
+      position: relative;
+      display: inline-grid;
+      flex: 0 0 1.65rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      place-items: center;
+      border-radius: 50%;
+      background: #25d366;
+      color: #11321d;
+      font-family: system-ui, sans-serif;
+      font-size: .95rem;
+      line-height: 1;
+    }
+    .whatsapp::after {
+      position: absolute;
+      bottom: .02rem;
+      left: .03rem;
+      width: .5rem;
+      height: .5rem;
+      background: inherit;
+      clip-path: polygon(0 100%, 20% 0, 100% 80%);
+      content: '';
+    }
+    @media (max-width: 45rem) {
+      .shell { width: calc(100% - 2rem); }
+      .test-menu { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell site-header">
+    <img class="brand-image" src="logo.png" width="52" height="52" alt="ISDU" />
+    <span class="brand-name">Speedtest - Local Server ISDU</span>
+  </header>
+  <main class="shell">
+    <h1 lang="en">Welcome</h1>
+    <p class="intro">Uji kualitas jaringan Access Point dan LAN ke server lokal ISDU sebelum trafik menuju jaringan WAN Internet atau intranet (MPLS).</p>
+    <nav class="test-menu" aria-label="Pilihan pengujian">
+      <a class="test-link primary" href="index-modern.html?v=isdu-local-2">
+        <span class="test-name">Speedtest</span><span class="test-arrow" aria-hidden="true">&rarr;</span>
+        <span class="test-description">Ukur download, upload, ping, dan jitter.</span>
+      </a>
+      <a class="test-link" href="index-classic.html">
+        <span class="test-name">Speedtest Classic</span><span class="test-arrow" aria-hidden="true">&rarr;</span>
+        <span class="test-description">Uji kecepatan dengan tampilan classic.</span>
+      </a>
+      <a class="test-link" href="stability.html?v=isdu-local-2">
+        <span class="test-name">Stability Test</span><span class="test-arrow" aria-hidden="true">&rarr;</span>
+        <span class="test-description">Pantau latency, jitter, dan permintaan gagal.</span>
+      </a>
+    </nav>
+  </main>
+  <footer class="shell contact">
+    <span class="contact-label">Contact Person</span>
+    <a class="contact-link" href="https://wa.me/6282123112388" target="_blank" rel="noopener" aria-label="Hubungi AP Huawei ISDU via WhatsApp di +62 821-2311-2388">
+      <span class="whatsapp" aria-hidden="true">&#9742;</span>
+      <span>AP Huawei ISDU : +62 821-2311-2388</span>
+    </a>
+  </footer>
+</body>
+</html>

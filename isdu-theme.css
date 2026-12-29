@@ -1,0 +1,65 @@
+:root {
+  --isdu-dark: #17171b;
+  --isdu-red: #b30a23;
+  --isdu-red-light: #ff6073;
+}
+
+.isdu-brand {
+  display: grid;
+  place-items: center;
+  width: max-content;
+  margin: 1rem auto 0;
+  padding: 0.55rem;
+  background: #fff;
+  border: 1px solid #ded6d8;
+  border-radius: 0.75rem;
+}
+
+.isdu-logo {
+  display: block;
+  width: clamp(3.75rem, 12vw, 5.5rem);
+  height: auto;
+}
+
+html:has(.isdu-modern) {
+  background: radial-gradient(ellipse at 50% 0%, #432026, var(--isdu-dark) 48%);
+}
+
+.isdu-modern {
+  --theme-green: #f1d6d9;
+  --theme-pink: #f34a5e;
+  --background-overlay-color: transparent;
+  --button-text-color: #351418;
+  --button-shadow-color: #f34a5e45;
+  --gauge-background-color: #31262b;
+  --gauge-progress-color: #765963;
+  --gauge-pointer-green: #fff1f3;
+  --gauge-pointer-pink: #ff8795;
+  --popup-background-color: #2d2327;
+  width: 100%;
+}
+
+.isdu-modern header { padding: 3.2rem 2rem 2rem; }
+.isdu-modern .isdu-brand { padding: 0.75rem; }
+.isdu-modern .isdu-logo { width: clamp(6rem, 12vw, 9rem); }
+.isdu-modern main > h1 { font-weight: 700; margin-bottom: 0.8rem; }
+.isdu-modern main p.tagline { margin-bottom: 3.2rem; }
+
+.isdu-classic h1, .isdu-stability h1 { font-family: system-ui, sans-serif; }
+.isdu-classic a, .isdu-stability nav a { color: var(--isdu-red); }
+.isdu-classic #startStopBtn:not(.running),
+.isdu-stability #startBtn:not(.running):not(.disabled),
+.isdu-stability #downloadCsvBtn {
+  color: var(--isdu-red);
+  border-color: var(--isdu-red);
+}
+
+@media (prefers-color-scheme: dark) {
+  .isdu-classic a, .isdu-stability nav a,
+  .isdu-classic #startStopBtn:not(.running),
+  .isdu-stability #startBtn:not(.running):not(.disabled),
+  .isdu-stability #downloadCsvBtn {
+    color: var(--isdu-red-light);
+    border-color: var(--isdu-red-light);
+  }
+}
